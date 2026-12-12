@@ -1,0 +1,363 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="FLOWLINE is a neighborhood field atlas for mapping blocked drains and flooded streets."
+    />
+    <title>FLOWLINE — Neighborhood Field Atlas</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Inter:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <aside class="side-rail" aria-label="Primary navigation">
+      <a class="brand" href="#map" aria-label="FLOWLINE home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 44 44" role="img">
+            <path d="M22 5v34M5 22h34" />
+            <path d="M10 31c7-2 8-9 15-12 4-2 7-1 9-1" />
+            <circle cx="10" cy="31" r="3" />
+            <circle cx="34" cy="18" r="3" />
+          </svg>
+        </span>
+        <span>
+          <strong>FLOWLINE</strong>
+          <small>Community field atlas</small>
+        </span>
+      </a>
+
+      <nav class="rail-nav" aria-label="Page sections">
+        <a class="active" href="#map"><span>01</span> Map</a>
+        <a href="#reports"><span>02</span> Reports</a>
+        <a href="#process"><span>03</span> How it works</a>
+        <a href="#about"><span>04</span> About</a>
+      </nav>
+
+      <div class="rail-footer">
+        <button class="rail-report" type="button" data-open-report>
+          Report an issue <span aria-hidden="true">↗</span>
+        </button>
+        <p>Community reports · Demo</p>
+      </div>
+    </aside>
+
+    <header class="mobile-header">
+      <a class="mobile-brand" href="#map" aria-label="FLOWLINE home">FLOWLINE</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="mobile-menu">
+        <span>Menu</span>
+        <span class="menu-icon" aria-hidden="true"></span>
+      </button>
+      <button class="mobile-report" type="button" data-open-report>Report</button>
+    </header>
+
+    <nav class="mobile-menu" id="mobile-menu" aria-label="Mobile navigation">
+      <a href="#map"><span>01</span> Map</a>
+      <a href="#reports"><span>02</span> Reports</a>
+      <a href="#process"><span>03</span> How it works</a>
+      <a href="#about"><span>04</span> About</a>
+    </nav>
+
+    <main class="page">
+      <div class="utility-bar">
+        <div class="area-select">
+          <span>Area</span>
+          <button type="button" aria-label="Select pilot community">
+            <strong>Akintola Pilot</strong>
+            <span aria-hidden="true">⌄</span>
+          </button>
+        </div>
+        <p>Showing community-submitted reports</p>
+        <div class="view-toggle" role="group" aria-label="Choose report view">
+          <button class="active" type="button" data-view="list">List</button>
+          <button type="button" data-view="map">Map</button>
+        </div>
+      </div>
+
+      <section class="hero" id="map" aria-labelledby="hero-title">
+        <div class="hero-map" aria-label="Illustrative neighborhood map with demo reports">
+          <svg class="map-art" viewBox="0 0 1200 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <g class="map-grid">
+              <path d="M0 90H1200M0 180H1200M0 270H1200M0 360H1200M0 450H1200M0 540H1200M0 630H1200M0 720H1200" />
+              <path d="M100 0V760M200 0V760M300 0V760M400 0V760M500 0V760M600 0V760M700 0V760M800 0V760M900 0V760M1000 0V760M1100 0V760" />
+            </g>
+            <g class="contours">
+              <path d="M-40 170C130 70 220 218 388 140S650 54 744 154s196 78 486-28" />
+              <path d="M-54 230C130 138 250 270 414 196S676 116 770 210s210 74 486-52" />
+              <path d="M-20 610C150 520 270 650 430 570s250-80 350 12 210 92 480-34" />
+            </g>
+            <g class="streets">
+              <path d="M92 690C190 590 232 504 344 422S530 322 594 220 744 82 870 18" />
+              <path d="M-10 475C120 452 218 390 336 310S536 210 664 246 874 310 1210 108" />
+              <path d="M310 780C380 650 434 536 514 450S710 330 800 390 880 540 1020 570 1160 600 1220 530" />
+              <path d="M720 780C694 640 750 564 834 470S1000 360 1060 240" />
+            </g>
+            <g class="water-path">
+              <path d="M-20 380C100 360 160 420 260 390S404 266 530 288 654 380 760 342 908 220 1220 258" />
+              <path d="M190 760C218 624 300 552 386 506" />
+            </g>
+          </svg>
+
+          <div class="hero-copy">
+            <p class="eyebrow">Neighborhood reporting · Pilot concept</p>
+            <h1 id="hero-title">
+              <span>Water on the road?</span>
+              <span>Blocked drain nearby?</span>
+              <em>Put it on the map.</em>
+            </h1>
+            <p class="hero-support">Share where it’s happening and help your community keep track of the report.</p>
+            <div class="hero-actions">
+              <button class="button button-coral" type="button" data-open-report>
+                Report a problem <span aria-hidden="true">↗</span>
+              </button>
+              <a class="text-link" href="#reports">Explore reports <span aria-hidden="true">↓</span></a>
+            </div>
+          </div>
+
+          <div class="edge-label" aria-hidden="true">Community signal / 01</div>
+
+          <button class="map-pin pin-one active" type="button" data-report="1" aria-label="View blocked drain demo report">
+            <span class="pin-dot"></span>
+            <span class="pin-label">Blocked drain</span>
+          </button>
+          <button class="map-pin pin-two" type="button" data-report="2" aria-label="View standing water demo report">
+            <span class="pin-dot"></span>
+            <span class="pin-label">Standing water</span>
+          </button>
+          <button class="map-pin pin-three" type="button" data-report="3" aria-label="View flooded street demo report">
+            <span class="pin-dot"></span>
+            <span class="pin-label">Flooded street</span>
+          </button>
+
+          <article class="map-preview" aria-live="polite">
+            <div class="preview-heading">
+              <span class="preview-icon" aria-hidden="true">⌁</span>
+              <span>Demo report</span>
+            </div>
+            <h2 id="preview-title">Blocked drain</h2>
+            <p id="preview-location">Near the Akintola market junction</p>
+            <button type="button" data-open-report>
+              View report <span aria-hidden="true">→</span>
+            </button>
+          </article>
+
+          <div class="map-legend" aria-label="Issue categories">
+            <span><i class="legend-coral"></i> Blocked drain</span>
+            <span><i class="legend-teal"></i> Standing water</span>
+            <span><i class="legend-amber"></i> Flooded street</span>
+          </div>
+        </div>
+      </section>
+
+      <section class="reports-section" id="reports" aria-labelledby="reports-title">
+        <header class="section-heading">
+          <div>
+            <p class="section-index">02 / Reports</p>
+            <h2 id="reports-title">Recent street signals</h2>
+          </div>
+          <div class="inline-toggle" role="group" aria-label="Choose report view">
+            <button class="active" type="button" data-view="list">List</button>
+            <button type="button" data-view="map">Map</button>
+          </div>
+        </header>
+
+        <div class="reports-layout">
+          <div class="report-list" id="report-list" aria-live="polite"></div>
+          <div class="report-map" id="report-map" aria-label="Map view of demo reports" hidden>
+            <svg viewBox="0 0 680 460" aria-hidden="true">
+              <g class="mini-grid">
+                <path d="M0 58H680M0 116H680M0 174H680M0 232H680M0 290H680M0 348H680M0 406H680" />
+                <path d="M85 0V460M170 0V460M255 0V460M340 0V460M425 0V460M510 0V460M595 0V460" />
+              </g>
+              <g class="mini-routes">
+                <path d="M-20 350C120 290 150 180 280 210S470 330 700 120" />
+                <path d="M100 470C150 350 260 310 350 220S460 90 520-20" />
+              </g>
+            </svg>
+            <button class="mini-pin mini-one" type="button" aria-label="Blocked drain"><span></span></button>
+            <button class="mini-pin mini-two" type="button" aria-label="Standing water"><span></span></button>
+            <button class="mini-pin mini-three" type="button" aria-label="Flooded street"><span></span></button>
+            <p>Map view · Demo data</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="process-section" id="process" aria-labelledby="process-title">
+        <header class="section-heading">
+          <div>
+            <p class="section-index">03 / Process</p>
+            <h2 id="process-title">How reports work</h2>
+          </div>
+          <p class="section-note">Proposed process for the portfolio demo</p>
+        </header>
+        <ol class="process-list">
+          <li>
+            <span>01</span>
+            <div>
+              <h3>Spot it</h3>
+              <p>Notice a blocked drain or flooded street.</p>
+            </div>
+          </li>
+          <li>
+            <span>02</span>
+            <div>
+              <h3>Report it</h3>
+              <p>Add a location, description, and optional photo.</p>
+            </div>
+          </li>
+          <li>
+            <span>03</span>
+            <div>
+              <h3>Follow the update</h3>
+              <p>See whether the report has been reviewed or cleared.</p>
+            </div>
+          </li>
+        </ol>
+      </section>
+
+      <section class="community-section" id="community" aria-labelledby="community-title">
+        <header class="section-heading">
+          <div>
+            <p class="section-index">04 / Community view</p>
+            <h2 id="community-title">Street activity</h2>
+          </div>
+        </header>
+        <div class="community-grid">
+          <article class="metric-card">
+            <p>Reports by issue type</p>
+            <div class="issue-bars" aria-label="Sample issue counts">
+              <div><span>Blocked drain</span><i style="--size: 78%"></i><strong>7</strong></div>
+              <div><span>Standing water</span><i style="--size: 56%"></i><strong>5</strong></div>
+              <div><span>Flooded street</span><i style="--size: 34%"></i><strong>3</strong></div>
+            </div>
+            <small>Sample data</small>
+          </article>
+          <article class="metric-card">
+            <p>Marked cleared</p>
+            <strong class="metric-number">4</strong>
+            <div class="mini-chart" aria-label="Sample weekly activity chart">
+              <i style="--height: 28%"></i><i style="--height: 48%"></i><i style="--height: 38%"></i>
+              <i style="--height: 68%"></i><i style="--height: 52%"></i><i style="--height: 82%"></i>
+              <i style="--height: 64%"></i>
+            </div>
+            <small>Sample data · 7-day view</small>
+          </article>
+          <article class="metric-card activity-card">
+            <p>Recent activity</p>
+            <ul>
+              <li><i class="status-dot amber"></i><span><strong>Under review</strong><small>Market road junction</small></span></li>
+              <li><i class="status-dot teal"></i><span><strong>Marked cleared</strong><small>West drainage channel</small></span></li>
+              <li><i class="status-dot coral"></i><span><strong>New report</strong><small>Ademola Crescent</small></span></li>
+            </ul>
+            <small>Sample data</small>
+          </article>
+        </div>
+      </section>
+
+      <section class="about-section" id="about" aria-labelledby="about-title">
+        <header class="section-heading">
+          <div>
+            <p class="section-index">05 / About & trust</p>
+            <h2 id="about-title">Report with care</h2>
+          </div>
+        </header>
+        <div class="about-grid">
+          <div>
+            <p class="about-lead">FLOWLINE is a community field concept for making local drainage concerns easier to describe and follow.</p>
+          </div>
+          <div class="trust-list">
+            <p><span>01</span> Be specific about the location.</p>
+            <p><span>02</span> Describe what you observed and when.</p>
+            <p><span>03</span> Avoid private details or identifiable faces.</p>
+            <p><span>04</span> Community reports are not official emergency alerts.</p>
+          </div>
+        </div>
+
+        <div class="faq" aria-label="Frequently asked questions">
+          <button type="button" aria-expanded="false">
+            <span>Can I report without creating an account?</span><i aria-hidden="true">+</i>
+          </button>
+          <div class="faq-answer">
+            <p>In this demo, yes. The prototype keeps no real account and submissions are held only in the browser.</p>
+          </div>
+          <button type="button" aria-expanded="false">
+            <span>What problems can I report?</span><i aria-hidden="true">+</i>
+          </button>
+          <div class="faq-answer">
+            <p>Blocked drains, standing water, flooded streets, and related localized drainage concerns.</p>
+          </div>
+          <button type="button" aria-expanded="false">
+            <span>Is this an official emergency service?</span><i aria-hidden="true">+</i>
+          </button>
+          <div class="faq-answer">
+            <p>No. FLOWLINE is a concept and portfolio demo, not a government or emergency service.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="final-cta" aria-labelledby="cta-title">
+        <p>Community field atlas / Flow 01</p>
+        <h2 id="cta-title">Know a street that needs attention?</h2>
+        <button class="button button-dark" type="button" data-open-report>
+          Open the report form <span aria-hidden="true">↗</span>
+        </button>
+      </section>
+    </main>
+
+    <div class="drawer-backdrop" hidden></div>
+    <aside class="report-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true">
+      <header>
+        <div>
+          <p>Community field atlas</p>
+          <h2 id="drawer-title">Report an issue</h2>
+        </div>
+        <button class="drawer-close" type="button" aria-label="Close report form">×</button>
+      </header>
+      <form id="report-form">
+        <fieldset>
+          <legend>What did you see?</legend>
+          <div class="issue-options">
+            <label><input type="radio" name="issue" value="Blocked drain" checked /><span>Blocked drain</span></label>
+            <label><input type="radio" name="issue" value="Standing water" /><span>Standing water</span></label>
+            <label><input type="radio" name="issue" value="Flooded street" /><span>Flooded street</span></label>
+            <label><input type="radio" name="issue" value="Other" /><span>Other</span></label>
+          </div>
+        </fieldset>
+        <label>
+          Approximate location or landmark
+          <input type="text" name="location" placeholder="e.g. Near the market junction" required />
+        </label>
+        <label>
+          Description
+          <textarea name="description" rows="4" placeholder="What did you observe?" required></textarea>
+        </label>
+        <label>
+          When did you see it?
+          <input type="datetime-local" name="time" required />
+        </label>
+        <label class="photo-field">
+          <span>Optional photo</span>
+          <input type="file" name="photo" accept="image/*" />
+        </label>
+        <button class="button button-coral submit-button" type="submit">Submit report <span aria-hidden="true">↗</span></button>
+        <p class="demo-note">Demo only · This prototype does not send reports to a service.</p>
+      </form>
+      <div class="form-success" hidden>
+        <span class="success-mark" aria-hidden="true">✓</span>
+        <p>Report received</p>
+        <h2>Saved in this browser demo</h2>
+        <strong id="success-id">FLOW-001</strong>
+        <button class="button button-dark" type="button" data-close-report>Done</button>
+      </div>
+    </aside>
+
+    <script src="js/reports.js"></script>
+    <script src="js/app.js"></script>
+  </body>
+</html>
